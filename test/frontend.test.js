@@ -6,6 +6,15 @@ const require = createRequire(import.meta.url);
 const app = require("../src/app.js");
 
 describe("Frontend", () => {
+    it("viser en brugervenlig 404-side med link til sagsoversigten", async () => {
+        const response = await request(app).get("/side-der-ikke-findes");
+
+        expect(response.status).toBe(404);
+        expect(response.type).toBe("text/html");
+        expect(response.text).toContain("Siden blev ikke fundet");
+        expect(response.text).toContain('href="/"');
+    });
+
     it("serverer sagsoversigten som startsiden", async () => {
         const response = await request(app).get("/");
 

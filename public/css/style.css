@@ -152,6 +152,17 @@ a:focus-visible {
     font-size: 1.15rem;
 }
 
+.not-found {
+    display: grid;
+    justify-items: start;
+    gap: .75rem;
+}
+
+.not-found h1,
+.not-found p {
+    margin: 0;
+}
+
 .ticket-card p {
     margin: .5rem 0;
     color: #475569;
