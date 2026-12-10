@@ -8,10 +8,19 @@ async function listTickets() {
     const tickets = await ticketRepository.findAllTickets();
 
     // Hold tildelingsstatus adskilt fra sagens livscyklusstatus.
-    return tickets.map((ticket) => ({ //map -> indbygget array metode, alle tickets gennemgås og får lavet et nyt objekt, som alle returneres i en ny liste
-        ...ticket, //beholder eksisterende felter af ticket
-        assignmentStatus: ticket.employeeId ? "overtaget" : "ledig"
-    }));
+    return tickets.map((ticket) => {
+        const employee = ticket.employeeId && typeof ticket.employeeId === "object"
+            ? ticket.employeeId
+            : null;
+        const employeeId = employee ? employee._id : ticket.employeeId;
+
+        return {
+            ...ticket,
+            employeeId,
+            ...(employee ? { employeeName: employee.name } : {}),
+            assignmentStatus: employeeId ? "overtaget" : "ledig"
+        };
+    });
 }
 
 module.exports = { createTicket, listTickets };

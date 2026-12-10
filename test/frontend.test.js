@@ -32,6 +32,9 @@ describe("Frontend", () => {
         expect(styles.status).toBe(200);
         expect(listingScript.status).toBe(200);
         expect(listingScript.text).toContain("/api/tickets");
+        expect(listingScript.text).toContain("/api/employees");
+        expect(listingScript.text).toContain("/api/assignments");
+        expect(listingScript.text).toContain("employeeName");
         expect(creationScript.status).toBe(200);
         expect(creationScript.text).toContain("/api/tickets/new");
     });

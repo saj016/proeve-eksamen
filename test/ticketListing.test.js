@@ -24,7 +24,10 @@ describe("GET /api/tickets", () => {
                 title: "Overtaget sag",
                 description: "Beskrivelse",
                 status: "under behandling",
-                employeeId: "507f1f77bcf86cd799439011"
+                employeeId: {
+                    _id: "507f1f77bcf86cd799439011",
+                    name: "Ada Medarbejder"
+                }
             }
         ]);
 
@@ -45,6 +48,7 @@ describe("GET /api/tickets", () => {
                 description: "Beskrivelse",
                 status: "under behandling",
                 employeeId: "507f1f77bcf86cd799439011",
+                employeeName: "Ada Medarbejder",
                 assignmentStatus: "overtaget"
             }
         ]);
