@@ -232,6 +232,14 @@ a:focus-visible {
     margin-top: 1rem;
 }
 
+.status-form {
+    margin-top: 1rem;
+}
+
+.status-form .message {
+    margin-bottom: 0;
+}
+
 .assignment-form label {
     grid-column: 1 / -1;
     font-weight: 650;

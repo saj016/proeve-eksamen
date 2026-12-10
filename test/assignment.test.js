@@ -94,6 +94,48 @@ describe("POST /api/assignments", () => {
         expect(response.status).toBe(409);
         expect(response.body.error).toContain("allerede overtaget");
     });
+
+    it("lader kun én af to samtidige medarbejdere overtage samme sag", async () => {
+        //MongoDB bruger findOneAndUpdate med en betingelse for at sikre, at kun én medarbejder kan overtage en sag, der endnu ikke er tildelt. Vi simulerer dette ved at have en delt variabel assignedEmployeeId, som kun kan sættes én gang.
+        const secondEmployeeId = "507f1f77bcf86cd799439013";
+        const employees = new Map([
+            [employeeId, employee],
+            [secondEmployeeId, { _id: secondEmployeeId, name: "Grace Medarbejder" }]
+        ]);
+        let assignedEmployeeId = null;
+
+        vi.spyOn(employeeRepository, "findEmployeeById").mockImplementation(
+            async (id) => employees.get(id) || null
+        );
+        vi.spyOn(ticketRepository, "assignIfUnassigned").mockImplementation(
+            async (id, requestedEmployeeId) => {
+                // Simuler MongoDBs betingede atomiske opdatering på det samme dokument.
+                if (id !== ticketId || assignedEmployeeId !== null) {
+                    return null;
+                }
+
+                assignedEmployeeId = requestedEmployeeId;
+                return { _id: ticketId, title: "Loginproblem" };
+            }
+        );
+        vi.spyOn(ticketRepository, "findTicketById").mockImplementation(async () => ({
+            _id: ticketId,
+            employeeId: assignedEmployeeId
+        }));
+
+        const [firstResponse, secondResponse] = await Promise.all([
+            request(app).post("/api/assignments").send({ ticketId, employeeId }),
+            request(app).post("/api/assignments").send({
+                ticketId,
+                employeeId: secondEmployeeId
+            })
+        ]);
+
+        expect([firstResponse.status, secondResponse.status].sort()).toEqual([200, 409]);
+        expect([employeeId, secondEmployeeId]).toContain(assignedEmployeeId);
+        expect(firstResponse.status === 200 ? secondResponse.body.error : firstResponse.body.error)
+            .toContain("allerede overtaget");
+    });
 });
 
 describe("GET /api/employees", () => {
