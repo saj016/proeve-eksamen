@@ -1,0 +1,61 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createRequire } from "node:module";
+import request from "supertest";
+
+const require = createRequire(import.meta.url);
+const app = require("../src/app.js");
+const ticketRepository = require("../src/repositories/ticketRepository.js");
+
+afterEach(() => {
+    vi.restoreAllMocks();
+});
+
+describe("GET /api/tickets", () => {
+    it("viser alle sager med tydelig ledig- eller overtaget-status", async () => {
+        vi.spyOn(ticketRepository, "findAllTickets").mockResolvedValue([
+            {
+                _id: "ticket-free",
+                title: "Ledig sag",
+                description: "Beskrivelse",
+                status: "åben"
+            },
+            {
+                _id: "ticket-assigned",
+                title: "Overtaget sag",
+                description: "Beskrivelse",
+                status: "under behandling",
+                employeeId: "507f1f77bcf86cd799439011"
+            }
+        ]);
+
+        const response = await request(app).get("/api/tickets");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual([
+            {
+                _id: "ticket-free",
+                title: "Ledig sag",
+                description: "Beskrivelse",
+                status: "åben",
+                assignmentStatus: "ledig"
+            },
+            {
+                _id: "ticket-assigned",
+                title: "Overtaget sag",
+                description: "Beskrivelse",
+                status: "under behandling",
+                employeeId: "507f1f77bcf86cd799439011",
+                assignmentStatus: "overtaget"
+            }
+        ]);
+    });
+
+    it("returnerer en tom liste, når der ikke findes sager", async () => {
+        vi.spyOn(ticketRepository, "findAllTickets").mockResolvedValue([]);
+
+        const response = await request(app).get("/api/tickets");
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual([]);
+    });
+});

@@ -11,4 +11,13 @@ async function createTicket(req, res, next) {
     }
 }
 
-module.exports = { createTicket };
+async function listTickets(_req, res, next) {
+    try {
+        const tickets = await ticketService.listTickets();
+        return res.status(200).json(tickets);
+    } catch (error) {
+        return next(error);
+    }
+}
+
+module.exports = { createTicket, listTickets };
