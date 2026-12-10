@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opret sag | SupportDesk</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/create-ticket.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="/">SupportDesk</a>
+            <nav aria-label="Hovednavigation">
+                <a class="nav-link" href="/">Sagsoversigt</a>
+                <a class="button button-primary" href="/new-ticket.html" aria-current="page">Opret sag</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container narrow">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">SupportDesk</p>
+                <h1>Opret supportsag</h1>
+                <p class="muted">Beskriv dit problem, så opretter vi en ny sag.</p>
+            </div>
+        </section>
+
+        <form id="ticket-form" class="ticket-form">
+            <label for="title">Overskrift</label>
+            <input id="title" name="title" type="text" maxlength="160" required>
+
+            <label for="description">Beskrivelse</label>
+            <textarea id="description" name="description" rows="7" required></textarea>
+
+            <p id="form-message" class="message" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+                <a class="button button-secondary" href="/">Tilbage til oversigten</a>
+                <button id="submit-button" class="button button-primary" type="submit">Opret sag</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

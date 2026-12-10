@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Supportsager</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/tickets.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="/">SupportDesk</a>
+            <nav aria-label="Hovednavigation">
+                <a class="nav-link active" href="/" aria-current="page">Sagsoversigt</a>
+                <a class="button button-primary" href="/new-ticket.html">Opret sag</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">SupportDesk</p>
+                <h1>Supportsager</h1>
+                <p class="muted">Få overblik over sager og deres aktuelle status.</p>
+            </div>
+            <a class="button button-primary" href="/new-ticket.html">Opret ny sag</a>
+        </section>
+
+        <p id="ticket-message" class="message" role="status" aria-live="polite">Henter sager...</p>
+        <section id="ticket-list" class="ticket-list" aria-label="Liste over supportsager"></section>
+    </main>
+</body>
+</html>
