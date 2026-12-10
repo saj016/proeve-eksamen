@@ -97,6 +97,29 @@ function renderTicket(ticket, employees, employeeLoadError) {
         card.append(assignmentForm);
     }
 
+    if (assignmentStatus === "overtaget" && ticket.status !== "afsluttet") {
+        const nextStatus = ticket.status === "åben" ? "under behandling" : "afsluttet";
+        const statusForm = document.createElement("form");
+        statusForm.className = "status-form";
+
+        const statusButton = document.createElement("button");
+        statusButton.className = "button button-secondary";
+        statusButton.type = "submit";
+        statusButton.textContent = `Sæt status til ${nextStatus}`;
+
+        const statusMessage = document.createElement("p");
+        statusMessage.className = "message";
+        statusMessage.setAttribute("role", "status");
+        statusMessage.setAttribute("aria-live", "polite");
+
+        statusForm.append(statusButton, statusMessage);
+        statusForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            updateTicketStatus(ticket._id, nextStatus, statusButton, statusMessage);
+        });
+        card.append(statusForm);
+    }
+
     return card;
 }
 
@@ -119,6 +142,30 @@ async function takeTicket(ticketId, employeeId, button, message) {
         await loadTickets(`Sagen er overtaget af ${result.employee.name}.`);
     } catch (error) {
         message.textContent = error.message || "Der opstod en fejl ved overtagelsen.";
+        message.classList.add("error");
+        button.disabled = false;
+    }
+}
+
+async function updateTicketStatus(ticketId, status, button, message) {
+    button.disabled = true;
+    message.textContent = "";
+    message.className = "message";
+
+    try {
+        const response = await fetch(`/api/tickets/${encodeURIComponent(ticketId)}/status`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.error || "Sagens status kunne ikke ændres.");
+        }
+
+        await loadTickets(`Sagens status er ændret til ${result.status}.`);
+    } catch (error) {
+        message.textContent = error.message || "Der opstod en fejl ved ændring af status.";
         message.classList.add("error");
         button.disabled = false;
     }

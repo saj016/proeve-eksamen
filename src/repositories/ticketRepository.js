@@ -15,6 +15,7 @@ async function findTicketById(ticketId) {
 
 async function assignIfUnassigned(ticketId, employeeId) {
     // Atomisk betinget opdatering forhindrer to samtidige medarbejdere i at overtage samme sag.
+    // findOneAndUpdate gør det hele i én operation, så der ikke er nogen race condition.
     return Ticket.findOneAndUpdate(
         {
             _id: ticketId,
@@ -25,4 +26,23 @@ async function assignIfUnassigned(ticketId, employeeId) {
     ).populate("employeeId", "name").lean();
 }
 
-module.exports = { createTicket, findAllTickets, findTicketById, assignIfUnassigned };
+async function updateStatusIfCurrent(ticketId, currentStatus, nextStatus) {
+    // Betingelsen beskytter mod statusændring på ledige sager og samtidige ugyldige overgange.
+    return Ticket.findOneAndUpdate(
+        {
+            _id: ticketId,
+            employeeId: { $exists: true, $ne: null },
+            status: currentStatus
+        },
+        { $set: { status: nextStatus } },
+        { new: true, runValidators: true }
+    ).populate("employeeId", "name").lean();
+}
+
+module.exports = {
+    createTicket,
+    findAllTickets,
+    findTicketById,
+    assignIfUnassigned,
+    updateStatusIfCurrent
+};

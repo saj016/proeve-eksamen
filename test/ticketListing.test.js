@@ -28,6 +28,16 @@ describe("GET /api/tickets", () => {
                     _id: "507f1f77bcf86cd799439011",
                     name: "Ada Medarbejder"
                 }
+            },
+            {
+                _id: "ticket-closed",
+                title: "Afsluttet sag",
+                description: "Beskrivelse",
+                status: "afsluttet",
+                employeeId: {
+                    _id: "507f1f77bcf86cd799439013",
+                    name: "Grace Medarbejder"
+                }
             }
         ]);
 
@@ -49,6 +59,15 @@ describe("GET /api/tickets", () => {
                 status: "under behandling",
                 employeeId: "507f1f77bcf86cd799439011",
                 employeeName: "Ada Medarbejder",
+                assignmentStatus: "overtaget"
+            },
+            {
+                _id: "ticket-closed",
+                title: "Afsluttet sag",
+                description: "Beskrivelse",
+                status: "afsluttet",
+                employeeId: "507f1f77bcf86cd799439013",
+                employeeName: "Grace Medarbejder",
                 assignmentStatus: "overtaget"
             }
         ]);
