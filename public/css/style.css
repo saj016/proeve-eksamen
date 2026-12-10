@@ -1,0 +1,264 @@
+:root {
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172033;
+    background: #f5f7fb;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: min(100% - 2rem, 960px);
+    margin-inline: auto;
+}
+
+.narrow {
+    max-width: 720px;
+}
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid #e3e8f0;
+}
+
+.header-content,
+.site-header nav,
+.page-heading,
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.header-content {
+    min-height: 68px;
+}
+
+.site-header nav {
+    justify-content: flex-end;
+}
+
+.brand {
+    color: #263c77;
+    font-size: 1.15rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.nav-link {
+    color: #475569;
+    font-size: .95rem;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #263c77;
+}
+
+main {
+    padding-block: 3rem;
+}
+
+.page-heading {
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    margin: .25rem 0 .5rem;
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    letter-spacing: -.04em;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #5269a6;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.muted {
+    margin: 0;
+    color: #64748b;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.button-primary {
+    color: #fff;
+    background: #354e91;
+}
+
+.button-primary:hover {
+    background: #263c77;
+}
+
+.button-secondary {
+    color: #344256;
+    background: #e9edf4;
+}
+
+.button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid #91a8ed;
+    outline-offset: 2px;
+}
+
+.ticket-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.ticket-card,
+.ticket-form {
+    padding: 1.35rem;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgb(23 32 51 / 4%);
+}
+
+.ticket-card h2 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+
+.ticket-card p {
+    margin: .5rem 0;
+    color: #475569;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ticket-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.badge {
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    color: #344256;
+    background: #eef1f6;
+    font-size: .85rem;
+}
+
+.badge-assignment {
+    color: #245d48;
+    background: #e4f4eb;
+}
+
+.badge-assignment.taken {
+    color: #85520d;
+    background: #fff2d6;
+}
+
+.message {
+    min-height: 1.5rem;
+    color: #526174;
+}
+
+.message.error {
+    color: #a12e32;
+}
+
+.message.success {
+    color: #24734b;
+}
+
+.ticket-form {
+    display: grid;
+    gap: .65rem;
+}
+
+.ticket-form label {
+    margin-top: .5rem;
+    font-weight: 650;
+}
+
+.ticket-form input,
+.ticket-form textarea {
+    width: 100%;
+    padding: .75rem;
+    border: 1px solid #cbd4e1;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.ticket-form textarea {
+    resize: vertical;
+}
+
+.ticket-form .message {
+    margin-bottom: 0;
+}
+
+.form-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: .5rem;
+}
+
+.button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+@media (max-width: 560px) {
+    .header-content,
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .header-content {
+        padding-block: .8rem;
+    }
+
+    .header-content,
+    .page-heading {
+        flex-direction: column;
+    }
+
+    .site-header nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    main {
+        padding-block: 2rem;
+    }
+}

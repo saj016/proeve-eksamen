@@ -1,3 +1,4 @@
+const path = require("node:path");
 const express = require("express");
 const morgan = require("morgan");
 
@@ -12,6 +13,8 @@ app.use(express.json());
 
 // API-ruter registreres før 404- og fejlhåndtering.
 app.use("/api/tickets", ticketRoutes);
+// Frontendens HTML, CSS og JavaScript serveres som statiske filer fra public.
+app.use(express.static(path.join(__dirname, "../public")));
 app.use(notFoundHandler);
 app.use(errorHandler);
 
